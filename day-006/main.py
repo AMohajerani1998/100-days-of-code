@@ -5,3 +5,6 @@ def my_function():
 # calling a function:
 my_function()
 
+# While loops:
+while True:
+    print("true")
