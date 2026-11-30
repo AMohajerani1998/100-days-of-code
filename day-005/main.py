@@ -16,3 +16,10 @@ for n in range(0, 10, 2):
 for n in range(0, len(fruits)):
     print(f"{fruits[n]} with range")
 
+# Difference between pop and remove methods on lists:
+# pop() returns the value and remove() doesn't, and for pop the index is given but for remove, it requires the value
+# Use pop when you know where and item is, and you are going to need the value before deleting it
+# Use remove when you know what an item is and don't care about its position
+print(fruits.pop(0))
+fruits.remove("peach")
+print(fruits)
