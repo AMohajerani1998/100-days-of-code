@@ -5,6 +5,14 @@ for fruit in fruits:
     print(fruit)
     print(f"{fruit} pie")
 
+# Range: the range function goes through numbers up to the number before the last number indicated
+for n in range(0, 5):
+    print(n)
+# We can also set step in it for it to jump numbers:
+for n in range(0, 10, 2):
+    print(n)
+
 # We can use the range() to get the index of a list instead of value:
 for n in range(0, len(fruits)):
     print(f"{fruits[n]} with range")
+
