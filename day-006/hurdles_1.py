@@ -13,16 +13,8 @@ def jump():
     move()
     turn_left()
 
-
-move()
-jump()
-move()
-jump()
-move()
-jump()
-move()
-jump()
-move()
-jump()
-move()
-jump()
+number_of_hurdles = 6
+while number_of_hurdles >= 1:
+    number_of_hurdles -= 1
+    move()
+    jump()
