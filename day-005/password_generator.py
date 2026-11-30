@@ -8,19 +8,13 @@ total_letters = int(input("How many letters would you like in your password?\n")
 total_symbols = int(input("How many symbols would you like?\n"))
 total_numbers = int(input("How many numbers would you like?\n"))
 total = total_symbols + total_numbers + total_letters
-password_letters = []
-password_numbers = []
-password_symbols = []
+password_raw = []
 for n in range(0, total_letters):
-    password_letters.append(letters[random.randint(0, (len(letters) - 1))])
+    password_raw.append(random.choice(letters))
 for n in range(0, total_numbers):
-    password_numbers.append(numbers[random.randint(0, len(numbers)-1)])
+    password_raw.append(random.choice(numbers))
 for n in range(0, total_symbols):
-    password_symbols.append(symbols[random.randint(0, len(symbols)-1)])
-password_raw = password_letters + password_numbers + password_symbols
-for n in range(0, total):
-    rand_index = random.randint(0, len(password_raw)-1)
-    #password += password_raw[rand_index]
-    #password_raw.remove(password_raw[rand_index])
-    password += password_raw.pop(rand_index)
+    password_raw.append(random.choice(symbols))
+for n in range(0, len(password_raw)):
+    password += password_raw[n]
 print(f"Your password: {password}")
