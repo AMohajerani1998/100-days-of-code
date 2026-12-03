@@ -16,3 +16,8 @@ greet_with("Ash", "Verona")
 
 # Positional arguments:
 greet_with(location="Verona", name="Ash")
+
+# Math module can be used to get the ceiling or floor of a calculation:
+import math
+print(math.ceil(3/4))
+print(math.floor(20/3))
