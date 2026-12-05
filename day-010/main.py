@@ -1,13 +1,15 @@
-# # outputs in functions:
-# def format_name(f_name, l_name):
-#     if f_name == "" or l_name == "":
-#         return "You didn't enter valid inputs"
-#     title_name = f_name.title() + " " + l_name.title()
-#     return title_name
-#     # or: print(title_name)
-#
-# print(format_name(input("What is your first name? "), input("What is your last name? ")))
+# outputs in functions:
+def format_name(f_name, l_name):
+    """
+    Take first name and last name and format it into title case.
+    """
+    if f_name == "" or l_name == "":
+        return "You didn't enter valid inputs"
+    title_name = f_name.title() + " " + l_name.title()
+    return title_name
+    # or: print(title_name)
 
+print(format_name(input("What is your first name? "), input("What is your last name? ")))
 # dictionary methods:
 # Getting a list of keys or values in a dictionary:
 test_dict = {"Ash": 20, "Max": 23, "Tom": 24, "John": 30}
