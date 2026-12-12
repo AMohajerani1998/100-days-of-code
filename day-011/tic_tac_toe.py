@@ -1,20 +1,64 @@
-
+messages = {
+    "bad": "Bad input! Select correctly from the given columns and rows. Which field to mark? ",
+    "filled": "That field is already filled! Select correctly from the given columns and rows. Which field to mark? "
+}
+marks = {
+    "1": "[X]",
+    "2": "[0]"
+}
+def print_error(err_type):
+    return input(messages[err_type])
+row_names = ["A", "B", "C"]
 def win_conditions_check(field):
-    if field[0][0] == field[0][1] == field[0][2] != "[ ]" or field[1][0] == field[1][1] == field[1][2] != "[ ]"  or field[2][0] == field[2][1] == field[2][2] != "[ ]"  or field[0][0] == field[1][0] == field[2][0] != "[ ]"  or field[0][1] == field[1][1] == field[2][1] != "[ ]"  or  field[0][2] == field[1][2] == field[2][2] != "[ ]"  or field[0][0] == field[1][1] == field[2][2] != "[ ]"  or field[0][2] == field[1][1] == field[2][0] != "[ ]" :
-        return [True, "Won"]
-    else:
-        full_fields = 0
-        for i in range (3):
-            for n in range (3):
-                if not field[i][n] == "[ ]":
-                    full_fields +=1
-        if full_fields == 9:
-            return [True, "Draw"]
+    win_conditions = []
+    mini_win_conditions = []
+    mini_win_conditions2 = []
+    mini_win_conditions3 = []
+    mini_win_conditions4 = []
+    r = -1
+    c = 3
+    for i in range (3):
+        mini_win_conditions3.append([i, i])
+        c-=1
+        r+=1
+        mini_win_conditions4.append([r, c])
+        for n in range (3):
+            mini_win_conditions.append([i, n])
+            mini_win_conditions2.append([n, i])
+        win_conditions.append(mini_win_conditions)
+        mini_win_conditions = []
+        win_conditions.append(mini_win_conditions2)
+        mini_win_conditions2 = []
+    win_conditions.append(mini_win_conditions3)
+    win_conditions.append(mini_win_conditions4)
+
+    for i in range (len(win_conditions)):
+        win1 = 3
+        win2 = 3
+        for n in range (3):
+            row = int(win_conditions[i][n][0])
+            column = int(win_conditions[i][n][1])
+            if not field[row][column] == "[X]":
+                win1 -=1
+            if not field[row][column] == "[0]":
+                win2 -=1
+        if win1 == 3 or win2 == 3:
+            return [True, "Won"]
         else:
-            return [False]
+            win1 = 3
+            win2 = 3
+    full_fields = 0
+    for i in range (3):
+        for n in range (3):
+            if not field[i][n] == "[ ]":
+                full_fields +=1
+    if full_fields == 9:
+        return [True, "Draw"]
+    else:
+        return [False]
+
 def input_check(input_field, board):
     input_list = []
-    row_names = ["A", "B", "C"]
     column_numbers = ["1", "2", "3"]
     for letter in input_field:
         input_list.append(letter)
@@ -28,13 +72,11 @@ def input_check(input_field, board):
         return [False, "bad"]
 def print_board(board):
     print("   1  2  3")
-    row_names = ["A", "B", "C"]
     for _ in range(3):
         print(row_names[_] + " " + " ".join(board[_]))
 def game_start():
     play_field = [["[ ]", "[ ]", "[ ]"], ["[ ]", "[ ]", "[ ]"], ["[ ]", "[ ]", "[ ]"]]
     rounds = 0
-    row_names = ["A", "B", "C"]
     game_ongoing = True
     print_board(play_field)
     while game_ongoing:
@@ -45,21 +87,14 @@ def game_start():
         mark_input = input("Which field to mark? ")
         input_check_result = input_check(mark_input, play_field)
         while not input_check_result[0]:
-            if input_check_result[1] == "bad":
-                mark_input = input("Bad input! Select correctly from the given columns and rows. Which field to mark? ")
-                input_check_result = input_check(mark_input, play_field)
-            else:
-                mark_input = input("That field is already filled! Select correctly from the given columns and rows. Which field to mark? ")
-                input_check_result = input_check(mark_input, play_field)
+            mark_input = print_error(input_check_result[1])
+            input_check_result = input_check(mark_input, play_field)
         field_to_fill = []
         for letter in mark_input:
             field_to_fill.append(letter)
         row_index = row_names.index(field_to_fill[0])
         column_index = int(field_to_fill[1]) - 1
-        if player_turn == 1:
-            play_field[row_index][column_index] = "[X]"
-        else:
-            play_field[row_index][column_index] = "[0]"
+        play_field[row_index][column_index] = marks[str(player_turn)]
         print_board(play_field)
         win_check = win_conditions_check(play_field)
         if win_check[0]:
@@ -75,6 +110,3 @@ def game_start():
                 game_ongoing = False
 
 game_start()
-
-
-
