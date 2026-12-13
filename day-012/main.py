@@ -58,3 +58,8 @@ def increase_papers():
     return papers + 2
 papers = increase_papers()
 print(papers)
+
+# Global constants
+PI = 3.14
+URL = "https://www.goggle.com"
+# we set global constants in all caps so that later on in the code when we call by looking at it being all caps we know that we are not to modify them and they should always be the same
