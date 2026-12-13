@@ -40,3 +40,21 @@ if worker_experience < 3:
     new_area = areas[0]
 print(new_area)
 # In if and while clauses the variables can be set globally unless they are set in a new function and then it has to be called within that same scope
+
+
+# Changing a global variable locally:
+pencils = 1
+def increase_pencils():
+    global pencils
+    pencils +=3
+increase_pencils()
+print(f"New number of pencils: {pencils}")
+# By adding the global variable the way seen here, we can call a global variable locally to be able to modify it on a global scope but from a local one
+# This method is not recommended since a project could take days and by using the global to call a variable and modify it we may break the code and not know the reason
+# Another way to change a global variable:
+
+papers = 4
+def increase_papers():
+    return papers + 2
+papers = increase_papers()
+print(papers)
